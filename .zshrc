@@ -197,7 +197,7 @@ unset __conda_setup
 alias ll="eza --color=always --long --git --icons=always --no-time --no-user --no-permissions"
 alias la="eza --color=always --long --git --icons=always"
 
-export PROMPT='%F{green}🐧 %F{blue}%~ %F{reset}%# '
+export PROMPT='%F{blue}%~ %F{reset}%# '
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
