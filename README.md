@@ -18,7 +18,12 @@ npm -v
 
 npm install -g tree-sitter-cli
 sudo apt install fd-find
-
+sudo apt install -y gpg wget
+sudo mkdir -p /etc/apt/keyrings
+wget -qO- https://raw.githubusercontent.com/eza-community/eza/main/deb.asc | sudo gpg --dearmor -o /etc/apt/keyrings/gierens.gpg
+echo "deb [signed-by=/etc/apt/keyrings/gierens.gpg] http://deb.gierens.de stable main" | sudo tee /etc/apt/sources.list.d/gierens.list
+sudo chmod 644 /etc/apt/keyrings/gierens.gpg /etc/apt/sources.list.d/gierens.list
+sudo apt update && sudo apt install -y eza
 ```
 
 ### tmux
@@ -84,6 +89,7 @@ wget https://github.com/ryanoasis/nerd-fonts/releases/download/v3.0.2/Hack.zip
 unzip Hack.zip -d ~/.local/share/fonts
 fc-cache -fv
 fc-list | grep "Hack Nerd Font"
+# click hamburger menu -> profile name -> check `Custom Font` in `Text` tab and select `Hack Nerd Font Mono`
 ```
 
 ### miniconda install:
