@@ -5,10 +5,28 @@
 
 ### zshrc
 - zshrc file
+```bash
+sudo apt install zsh
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+
+# Download and install nvm:
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash
+\. "$HOME/.nvm/nvm.sh"
+nvm install 26
+node -v
+npm -v
+
+npm install -g tree-sitter-cli
+sudo apt install fd-find
+
+```
 
 ### tmux
 - tmux config file
 - need to instlal TPM and cappuchin colour theme
+```bash
+sudo apt install tmux
+```
 
 ### neovim:
 ```bash
@@ -26,6 +44,7 @@ python3 -m pip install black
 
 ### batcat config:
 ```bash
+sudo apt install bat
 mkdir -p "$(batcat --config-dir)/themes"
 wget -P "$(batcat --config-dir)/themes" https://github.com/catppuccin/bat/raw/main/themes/Catppuccin%20Mocha.tmTheme
 batcat cache --build
@@ -48,6 +67,7 @@ sudo dpkg -i ripgrep_14.1.0-1_amd64.deb
 ### tmux install:
 ```bash
 sudo apt install tmux
+git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 # for tpm install of plugins
 Press prefix + I (capital i, as in Install) to fetch the plugin
 ```
@@ -92,9 +112,9 @@ git config --global credential.credentialStore
 ### postman install:
 ```bash
 # download the tar file from website
-tar -xvzf Postman-linux-x64.tar.gz
+tar -xvzf postman-linux-x64.tar.gz
 sudo mv Postman /opt/
-sudo ln -s /opt/postman-linux-x64/Postman/Postman /usr/local/bin/postman
+sudo ln -s /opt/Postman/Postman /usr/local/bin/postman
 vi ~/.local/share/applications/postman.desktop
 
 # create this file with content:
@@ -102,8 +122,8 @@ vi ~/.local/share/applications/postman.desktop
 Version=1.0
 Name=Postman
 Comment=Postman API Client
-Exec=/opt/postman-linux-x64/Postman/Postman %U
-Icon=/opt/postman-linux-x64/Postman/app/resources/app/assets/icon.png
+Exec=/opt/Postman/Postman %U
+Icon=/opt/Postman/app/resources/app/assets/icon.png
 Terminal=false
 Type=Application
 Categories=Development;
