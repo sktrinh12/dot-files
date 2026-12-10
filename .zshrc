@@ -1,8 +1,10 @@
-# If you come from bash you might have to change your $PATH.
 export WORK=/home/spencer-trinh/Documents/work/work-notes/preludetx
 export NODEJS_HOME=/usr/local/nodejs
 export FIB_SEQ="1 2 3 5 8 13 21 34 55 89"
-export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:/opt/nvim-linux64/bin:$NODEJS_HOME/bin:/opt/sqldeveloper/sqldeveloper/sqldeveloper/bin:/usr/local/go/bin:$HOME/sratoolkit.3.3.0-ubuntu64/bin:$PATH
+export GEMINI_API_KEY=$(cat $HOME/Documents/creds/gemini_api)
+export ZAI_API_KEY=$(cat $HOME/Documents/creds/z.ai)
+export OPENROUTER_API_KEY=$(cat $HOME/Documents/creds/openrouter)
+export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:/opt/nvim-linux-x86_64/bin:$NODEJS_HOME/bin:/opt/sqldeveloper/sqldeveloper/sqldeveloper/bin:$HOME/sratoolkit.3.3.0-ubuntu64/bin:$PATH
 export FZF_DEFAULT_COMMAND='fdfind --hidden --no-ignore --strip-cwd-prefix --exclude .git'
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 export FZF_ALT_C_COMMAND="fdfind --type=d --hidden --no-ignore --strip-cwd-prefix --exclude .git"
@@ -56,7 +58,6 @@ alias nf='nextflow'
 alias ..='cd ..'
 alias cat='batcat'
 alias vi='nvim'
-alias k='kubectl'
 alias tn='tmux split-window -c "#{pane_current_path}"'
 alias cow='$HOME/Documents/scripts/dot-files/zsh_fx/cowsay-prompt.sh'
 alias gp="git push origin main"
@@ -204,15 +205,6 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 bindkey -v
-source <(kubectl completion zsh)
-source ~/.kubectl_fzf.plugin.zsh
-
-# bun completions
-[ -s "/home/spencer-trinh/.bun/_bun" ] && source "/home/spencer-trinh/.bun/_bun"
-
-# bun
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
 
 # opencode
 export PATH=/home/spencer-trinh/.opencode/bin:$PATH
