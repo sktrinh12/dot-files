@@ -1,29 +1,31 @@
--- config/plugin_config/treesitter.lua
-local ts = require('nvim-treesitter')
+return {
+  {
+    "nvim-treesitter/nvim-treesitter",
+    branch = "main",
+    lazy = false, -- the main branch does not support lazy-loading
+    build = ":TSUpdate",
+    config = function()
+      local ts = require("nvim-treesitter")
+      ts.setup()
 
--- 1. Setup nvim-treesitter
-ts.setup()
+      -- Requires the `tree-sitter` CLI on your PATH
+      ts.install({
+        "bash", "javascript", "typescript", "tsx", "python", "sql", "groovy",
+        "yaml", "json", "css", "dockerfile", "gitcommit", "diff",
+        "markdown", "markdown_inline",
+        "lua", "vim", "vimdoc", "query", "regex",
+      })
 
--- 2. Define the parsers you want, including 'markdown_inline'
-local parsers = {
-  "bash", "javascript", "typescript", "python", "sql", "groovy", "yaml",
-  "markdown", "markdown_inline", "json", "gitcommit", "dockerfile", "tsx", "css"
+      vim.treesitter.language.register("json", "jsonc")
+
+      vim.api.nvim_create_autocmd("FileType", {
+        group = vim.api.nvim_create_augroup("user_treesitter", { clear = true }),
+        callback = function(args)
+          if pcall(vim.treesitter.start) then
+            vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+          end
+        end,
+      })
+    end,
+  },
 }
-
--- 3. Filter out 'jsonc' to avoid the update error
-parsers = vim.tbl_filter(function(lang) return lang ~= "jsonc" end, parsers)
-
--- 4. Install the parsers
-ts.install(parsers)
-
--- 5. Register the 'json' parser for 'jsonc' filetypes
-vim.treesitter.language.register("json", "jsonc")
-
--- 6. Enable Tree-sitter highlighting on the 'main' branch
--- The main branch requires you to explicitly start Tree-sitter for each buffer.
-vim.api.nvim_create_autocmd('FileType', {
-  pattern = '*',
-  callback = function()
-    pcall(vim.treesitter.start)
-  end,
-})
