@@ -37,7 +37,15 @@ return {
           },
         },
         interactions = {
-          chat = { adapter = "gemini" },
+          chat = {
+            adapter = "gemini",
+            slash_commands = {
+              fetch = { opts = { adapter = "jina" } },
+            },
+            tools = {
+              fetch_webpage = { opts = { adapter = "jina" } },
+            },
+          },
           inline = { adapter = "gemini" },
           cmd = { adapter = "gemini" },
         },
@@ -119,6 +127,23 @@ Output one fenced ```bash block containing the lines, and nothing else.
           },
         },
       })
+
+      -- Don't auto-fetch URLs pasted as markdown links in chat messages; local
+      -- file links are still attached. Use /fetch explicitly if ever needed.
+      local ok, parser = pcall(require, "codecompanion.interactions.chat.parser")
+      if ok then
+        local context_paths = parser.context_paths
+        parser.context_paths = function(chat, opts)
+          local links = context_paths(chat, opts)
+          if not links then
+            return nil
+          end
+          links = vim.tbl_filter(function(link)
+            return not link.destination:match("^https?://")
+          end, links)
+          return vim.tbl_isempty(links) and nil or links
+        end
+      end
     end,
   },
 }
